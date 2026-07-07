@@ -181,6 +181,9 @@
 	/* ── Ghost "SJCU" watermark ─────────────────────────────────────────── */
 	.ghost-mark {
 		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
 		font-family: 'Syne', sans-serif;
 		font-size: clamp(200px, 28vw, 380px);
 		font-weight: 900;
@@ -196,8 +199,8 @@
 		-webkit-text-stroke-color: rgba(109,40,217,0.09);
 	}
 	@keyframes ghostPulse {
-		from { opacity: 0.55; transform: scale(1);    }
-		to   { opacity: 1;    transform: scale(1.03); }
+		from { opacity: 0.55; transform: translate(-50%, -50%) scale(1);    }
+		to   { opacity: 1;    transform: translate(-50%, -50%) scale(1.03); }
 	}
 
 	/* ── Floating notes ─────────────────────────────────────────────────── */

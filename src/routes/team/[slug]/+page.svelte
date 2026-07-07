@@ -43,7 +43,7 @@
 		<meta property="og:title"       content={ogTitle} />
 		<meta property="og:description" content={ogDesc} />
 		{#if ogImage}<meta property="og:image" content={ogImage} />{/if}
-		<meta property="og:url"         content={`https://sjcarolunion.com/team/${slug}`} />
+		<meta property="og:url"         content={`https://stjohnscarolunion.com/team/${slug}`} />
 		<meta property="og:site_name"   content={siteName} />
 
 		<!-- Twitter Card -->
@@ -53,7 +53,7 @@
 		{#if ogImage}<meta name="twitter:image" content={ogImage} />{/if}
 
 		<!-- Canonical -->
-		<link rel="canonical" href={`https://sjcarolunion.com/team/${slug}`} />
+		<link rel="canonical" href={`https://stjohnscarolunion.com/team/${slug}`} />
 
 		<!-- JSON-LD structured data -->
 		<script type="application/ld+json">{JSON.stringify({
@@ -61,10 +61,10 @@
 			"@type": "Person",
 			"name": member.name,
 			"jobTitle": member.position,
-			"worksFor": { "@type": "Organization", "name": siteName, "url": "https://sjcarolunion.com" },
+			"worksFor": { "@type": "Organization", "name": siteName, "url": "https://stjohnscarolunion.com" },
 			"image": member.photo || undefined,
 			"description": metaDesc,
-			"url": `https://sjcarolunion.com/team/${slug}`,
+			"url": `https://stjohnscarolunion.com/team/${slug}`,
 			"sameAs": Object.values(member.socialLinks ?? {}).filter(Boolean)
 		})}</script>
 </svelte:head>
@@ -99,7 +99,7 @@
 							<div class="w-64 h-80 lg:w-80 lg:h-96 rounded-3xl overflow-hidden"
 								style="border: 2px solid rgba(124,58,237,0.4); box-shadow: 0 0 60px rgba(124,58,237,0.2);">
 								{#if member.photo}
-									<img src={member.photo} alt={member.name}
+									<img src={member.photo} alt="{member.name} — {member.position}, St. John's Carol Union"
 										class="w-full h-full object-cover object-top" />
 								{:else}
 									<div class="w-full h-full bg-gradient-to-br from-sjcu-purple/30 to-sjcu-navy flex items-center justify-center">
@@ -146,8 +146,7 @@
 										{@const href = member.socialLinks?.[key as keyof typeof member.socialLinks] ?? ''}
 										{#if href}
 											<a {href} target="_blank" rel="noopener noreferrer"
-												class="flex items-center gap-2.5 px-5 py-3 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-105"
-												style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+												class="social-link flex items-center gap-2.5 px-5 py-3 rounded-2xl text-sm font-medium transition-all duration-300 hover:scale-105">
 												<Icon class="w-4 h-4" style="color: {color}" />
 												{label}
 											</a>
@@ -175,3 +174,22 @@
 </main>
 
 <Footer />
+
+<style>
+	.social-link {
+		background: rgba(255, 255, 255, 0.06);
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		color: #fff;
+	}
+	.social-link:hover {
+		background: rgba(255, 255, 255, 0.12);
+	}
+	:global([data-theme="light"]) .social-link {
+		background: rgba(124, 58, 237, 0.08);
+		border-color: rgba(124, 58, 237, 0.25);
+		color: #1e1b4b;
+	}
+	:global([data-theme="light"]) .social-link:hover {
+		background: rgba(124, 58, 237, 0.15);
+	}
+</style>

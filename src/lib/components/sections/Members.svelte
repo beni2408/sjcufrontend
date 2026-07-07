@@ -88,7 +88,7 @@
 								style="height: 520px;"
 							>
 								{#if member.photo}
-									<img src={member.photo} alt={member.name}
+									<img src={member.photo} alt="{member.name} — {member.position}, St. John's Carol Union"
 										class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700 ease-out"
 										loading="lazy" />
 								{:else}
@@ -161,7 +161,7 @@
 									style="height: 520px;"
 								>
 									{#if member.photo}
-										<img src={member.photo} alt={member.name}
+										<img src={member.photo} alt="{member.name} — {member.position}, St. John's Carol Union"
 											class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700 ease-out"
 											loading="lazy" />
 									{:else}

@@ -229,21 +229,12 @@
 		<!-- Purple glow blob behind mic -->
 		<div class="absolute w-72 h-72 rounded-full blur-[80px] opacity-30" style="background: radial-gradient(circle, #9d4edd, #7c3aed);"></div>
 
-		<!-- Floating mic -->
+		<!-- SJCU Logo -->
 		<img
-			src="/images/mic.png"
-			alt="Microphone"
-			class="hero-mic relative drop-shadow-2xl select-none"
-			style="width: 220px; filter: drop-shadow(0 0 40px rgba(124,58,237,0.6));"
-			draggable="false"
-		/>
-
-		<!-- Floating headphones — top right -->
-		<img
-			src="/images/headphones.png"
-			alt="Headphones"
-			class="hero-headphones absolute drop-shadow-xl select-none"
-			style="width: 110px; top: 22%; right: 12%; filter: drop-shadow(0 0 20px rgba(157,78,221,0.5));"
+			src="/SJCULOGO.png"
+			alt="St. John's Carol Union"
+			class="hero-mic relative select-none"
+			style="width: 260px; filter: drop-shadow(0 0 40px rgba(124,58,237,0.5));"
 			draggable="false"
 		/>
 
