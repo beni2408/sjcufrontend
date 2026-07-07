@@ -101,7 +101,7 @@
 							<img src="/logo.png" alt="SJCU" class="w-14 h-14 object-contain rounded-full border border-white/20" />
 							<div>
 								<p class="text-sjcu-text-primary font-semibold text-sm">St. John's Carol Union</p>
-								<p class="text-sjcu-text-muted text-xs">Madathuvilai, Arumuganeri, Tamil Nadu · Est. 1985</p>
+								<p class="text-sjcu-text-muted text-xs">Madathuvilai, Arumuganeri, Tamil Nadu · Est. 2018</p>
 							</div>
 						</div>
 					</div>
