@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { isChristmas } from '$lib/seasonal/christmas/stores';
+	import ChristmasLogo from '$lib/seasonal/christmas/ChristmasLogo.svelte';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
 	import { authStore } from '$lib/stores/auth.js';
@@ -79,7 +81,11 @@
 				>
 					<div class="w-11 h-11 rounded-full overflow-hidden flex items-center justify-center transition-all duration-300 {collapsed ? 'hover:scale-105' : ''}"
 						style="border: 2px solid rgba(139,92,246,0.55); box-shadow: 0 0 18px rgba(124,58,237,0.45), inset 0 0 8px rgba(124,58,237,0.1); background: rgba(255,255,255,0.05);">
-						<img src="/logo.png" alt="SJCU" class="w-10 h-10 object-contain" />
+						{#if $isChristmas}
+							<ChristmasLogo cls="w-10 h-10 object-contain" alt="SJCU" />
+						{:else}
+							<img src="/logo.png" alt="SJCU" class="w-10 h-10 object-contain" />
+						{/if}
 					</div>
 					<!-- Outer pulse ring -->
 					<span class="absolute inset-0 rounded-full border border-sjcu-purple/40 animate-ping" style="animation-duration:3s; animation-timing-function:ease-out;"></span>

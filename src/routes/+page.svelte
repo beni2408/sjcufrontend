@@ -17,6 +17,10 @@
 	import LoadingScreen from '$lib/components/ui/LoadingScreen.svelte';
 	import CursorSpotlight from '$lib/components/ui/CursorSpotlight.svelte';
 	import { settingsApi } from '$lib/services/api.js';
+	import { isChristmas } from '$lib/seasonal/christmas/stores';
+	import FilmRollBanner from '$lib/seasonal/christmas/FilmRollBanner.svelte';
+	import HolyTape from '$lib/seasonal/christmas/HolyTape.svelte';
+	import ChristIsBorn from '$lib/seasonal/christmas/ChristIsBorn.svelte';
 	import type { Settings } from '$lib/types/index.js';
 
 	let settings       = $state<Settings | undefined>(undefined);
@@ -85,6 +89,7 @@
 	<Navbar />
 	<main>
 		<Hero />
+		{#if $isChristmas}<HolyTape /><FilmRollBanner /><ChristIsBorn />{/if}
 		<About />
 		<Productions />
 		<UpcomingProjects />

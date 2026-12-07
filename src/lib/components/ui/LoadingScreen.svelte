@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { isChristmas } from '$lib/seasonal/christmas/stores';
 	import { onMount } from 'svelte';
 
 	let progress = $state(0);
@@ -69,7 +70,7 @@
 			<span class="sring srb" aria-hidden="true"></span>
 			<!-- Logo disc -->
 			<div class="logo-disc">
-				<img src="/logo.png" alt="SJCU Logo" loading="eager" decoding="sync" />
+				<img src={$isChristmas ? '/christmas/logo-christmas.png' : '/logo.png'} alt="SJCU Logo" loading="eager" decoding="sync" />
 			</div>
 		</div>
 

@@ -2,6 +2,8 @@
 	import { ArrowRight, Mail, MessageCircle, HelpCircle, Users } from 'lucide-svelte';
 	import Reveal from '$lib/components/ui/Reveal.svelte';
 	import FloatingNotes from '$lib/components/ui/FloatingNotes.svelte';
+	import { isChristmas } from '$lib/seasonal/christmas/stores';
+	import ChristmasLogo from '$lib/seasonal/christmas/ChristmasLogo.svelte';
 </script>
 
 <section id="enquiry-cta" class="py-24 md:py-32 bg-sjcu-dark relative overflow-hidden">
@@ -13,7 +15,11 @@
 	<div class="max-w-5xl mx-auto px-6 relative z-10">
 		<div class="glass-card p-10 md:p-16 text-center">
 			<div class="w-20 h-20 mx-auto mb-8 rounded-full border-2 border-sjcu-purple/40 overflow-hidden">
-				<img src="/logo.png" alt="SJCU" class="w-full h-full object-contain" />
+				{#if $isChristmas}
+					<ChristmasLogo cls="w-full h-full object-contain" alt="SJCU" />
+				{:else}
+					<img src="/logo.png" alt="SJCU" class="w-full h-full object-contain" />
+				{/if}
 			</div>
 
 			<Reveal>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { isChristmas } from '$lib/seasonal/christmas/stores';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
@@ -50,7 +51,7 @@
 		<div class="text-center mb-8">
 			<div class="inline-flex items-center justify-center w-20 h-20 rounded-full mb-4"
 				style="border: 2px solid rgba(139,92,246,0.55); box-shadow: 0 0 24px rgba(124,58,237,0.4); background: rgba(255,255,255,0.05);">
-				<img src="/logo.png" alt="SJCU" class="w-16 h-16 object-contain" />
+				<img src={$isChristmas ? '/christmas/logo-christmas.png' : '/logo.png'} alt="SJCU" class="w-16 h-16 object-contain" />
 			</div>
 			<p class="text-sjcu-text-muted text-xs tracking-[0.25em] uppercase font-semibold">St. John's Carol Union</p>
 		</div>

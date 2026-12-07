@@ -17,10 +17,16 @@
 
 	function getNoteColor(alpha: number): string {
 		const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+		if (document.documentElement.getAttribute('data-season') === 'christmas') return isLight ? `rgba(29,122,69,${alpha})` : `rgba(235,248,240,${alpha})`;
 		const r = isLight ? 109 : 167;
 		const g = isLight ? 40 : 139;
 		const b = isLight ? 217 : 250;
 		return `rgba(${r},${g},${b},${alpha})`;
+	}
+
+	function getXmasStarColor(alpha: number): string {
+		const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+		return isLight ? `rgba(200,16,46,${alpha})` : `rgba(240,70,90,${alpha})`;
 	}
 
 	onMount(() => {
@@ -30,7 +36,9 @@
 		function spawnNote() {
 			if (!containerRef) return;
 			const el = document.createElement('span');
-			el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+			// Christmas: mix a few gold ✦ stars into the notes (flag-gated via <html data-season>)
+			const xmasStar = document.documentElement.getAttribute('data-season') === 'christmas' && Math.random() < 0.18;
+			el.textContent = xmasStar ? '✦' : symbols[Math.floor(Math.random() * symbols.length)];
 
 			const fontSize  = minSize + Math.random() * (maxSize - minSize);
 			const startX    = Math.random() * 100;
@@ -45,7 +53,7 @@
 				left:          `${startX}%`,
 				bottom:        '-50px',
 				fontSize:      `${fontSize}px`,
-				color:         getNoteColor(alpha),
+				color:         xmasStar ? getXmasStarColor(alpha) : getNoteColor(alpha),
 				pointerEvents: 'none',
 				userSelect:    'none',
 				willChange:    'transform, opacity',

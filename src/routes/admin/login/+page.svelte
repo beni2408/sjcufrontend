@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { isChristmas } from '$lib/seasonal/christmas/stores';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { Lock, Mail, Eye, EyeOff, Music2 } from 'lucide-svelte';
@@ -47,7 +48,7 @@
 		<div class="absolute inset-0 bg-purple-glow opacity-40 pointer-events-none"></div>
 		<div class="relative z-10 flex flex-col items-center text-center gap-8">
 			<div class="w-32 h-32 rounded-full bg-white/10 border-2 border-white/20 overflow-hidden flex items-center justify-center">
-				<img src="/logo.png" alt="SJCU" class="w-28 h-28 object-contain" />
+				<img src={$isChristmas ? '/christmas/logo-christmas.png' : '/logo.png'} alt="SJCU" class="w-28 h-28 object-contain" />
 			</div>
 			<div>
 				<h1 class="font-display text-4xl font-bold text-sjcu-text-primary mb-2">St. John's Carol Union</h1>
@@ -68,7 +69,7 @@
 		<div class="w-full max-w-md">
 			<div class="lg:hidden flex items-center gap-3 mb-8 justify-center">
 				<div class="w-12 h-12 rounded-full bg-white/10 border border-white/20 overflow-hidden flex items-center justify-center">
-					<img src="/logo.png" alt="SJCU" class="w-10 h-10 object-contain" />
+					<img src={$isChristmas ? '/christmas/logo-christmas.png' : '/logo.png'} alt="SJCU" class="w-10 h-10 object-contain" />
 				</div>
 				<span class="font-display text-xl font-bold text-sjcu-text-primary">SJCU Admin</span>
 			</div>

@@ -2,6 +2,11 @@
 	import { Instagram, Facebook, Youtube, Twitter, Mail, Phone, MapPin } from 'lucide-svelte';
 	import { goto } from '$app/navigation';
 	import type { Settings } from '$lib/types/index.js';
+	import { isChristmas } from '$lib/seasonal/christmas/stores';
+	import ChristmasLogo from '$lib/seasonal/christmas/ChristmasLogo.svelte';
+	import VerseStrip from '$lib/seasonal/christmas/VerseStrip.svelte';
+	import NativityScene from '$lib/seasonal/christmas/NativityScene.svelte';
+	import HolyTape from '$lib/seasonal/christmas/HolyTape.svelte';
 
 	let { settings } = $props<{ settings?: Settings }>();
 
@@ -34,7 +39,9 @@
 	}
 </script>
 
+{#if $isChristmas}<HolyTape /><VerseStrip />{/if}
 <footer class="bg-sjcu-navy border-t border-sjcu-border/30 pt-16 pb-8">
+	{#if $isChristmas}<NativityScene />{/if}
 	<div class="max-w-7xl mx-auto px-6">
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
 			<div class="lg:col-span-2">
@@ -43,7 +50,11 @@
 					<div class="relative flex-shrink-0">
 						<div class="w-14 h-14 rounded-full overflow-hidden flex items-center justify-center transition-all duration-300"
 							style="border: 2px solid rgba(139,92,246,0.55); box-shadow: 0 0 20px rgba(124,58,237,0.4), inset 0 0 10px rgba(124,58,237,0.08); background: rgba(255,255,255,0.05);">
-							<img src="/logo.png" alt="SJCU Logo" class="w-12 h-12 object-contain" />
+							{#if $isChristmas}
+								<ChristmasLogo cls="w-12 h-12 object-contain" />
+							{:else}
+								<img src="/logo.png" alt="SJCU Logo" class="w-12 h-12 object-contain" />
+							{/if}
 						</div>
 						<span class="absolute inset-0 rounded-full border border-sjcu-purple/35 opacity-0 group-hover:opacity-100 animate-ping" style="animation-duration:2.5s;"></span>
 					</div>

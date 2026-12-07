@@ -15,6 +15,28 @@
 				}
 			} catch (_) {}
 		</script>
+		<!-- Seasonal theme (PUBLIC_SEASONAL_THEME = christmas | auto | off): set before paint -->
+		<script>
+			try {
+				var sm = ('%sveltekit.env.PUBLIC_SEASONAL_THEME%' || 'auto').trim().toLowerCase();
+				var sd = new Date(), smo = sd.getMonth();
+				var son = sm === 'christmas' || (sm !== 'off' && (smo === 11 || (smo === 0 && sd.getDate() <= 6)));
+				if (son) {
+					document.documentElement.setAttribute('data-season', 'christmas');
+					// First visit this season → start in dark theme with snow on (later toggles are remembered)
+					var sk = 'sjcu-xmas-defaults-' + (smo === 0 ? sd.getFullYear() - 1 : sd.getFullYear());
+					if (!localStorage.getItem(sk)) {
+						localStorage.setItem('sjcu-theme', 'dark');
+						localStorage.setItem('sjcu-snow', 'on');
+						localStorage.setItem(sk, '1');
+						document.documentElement.setAttribute('data-theme', 'dark');
+					}
+					var ss = localStorage.getItem('sjcu-snow') || 'on';
+					document.documentElement.setAttribute('data-xmas-snow', ss);
+					if (ss === 'off') document.documentElement.setAttribute('data-xmas-motion', 'off');
+				}
+			} catch (_) {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover" class="bg-sjcu-dark">

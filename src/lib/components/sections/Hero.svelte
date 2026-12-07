@@ -3,6 +3,9 @@
 	import { Play, ChevronDown } from 'lucide-svelte';
 	import { gsap } from 'gsap';
 	import { magnetic } from '$lib/actions/magnetic.js';
+	import { isChristmas } from '$lib/seasonal/christmas/stores';
+	import HeroChristmas from '$lib/seasonal/christmas/HeroChristmas.svelte';
+	import Countdown from '$lib/seasonal/christmas/Countdown.svelte';
 
 	let heroRef: HTMLElement;
 	let canvasRef: HTMLCanvasElement;
@@ -12,6 +15,7 @@
 
 	function getParticleColor(alpha: number): string {
 		const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+		if (document.documentElement.getAttribute('data-season') === 'christmas') return isLight ? `rgba(17, 17, 17, ${alpha * 0.45})` : `rgba(255, 250, 240, ${alpha})`;
 		return isLight
 			? `rgba(109, 40, 217, ${alpha * 0.65})`
 			: `rgba(139, 92, 246, ${alpha})`;
@@ -117,16 +121,24 @@
 
 		function getNoteColor(opacity: number): string {
 			const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+			if (document.documentElement.getAttribute('data-season') === 'christmas') return isLight ? `rgba(29,122,69,${opacity})` : `rgba(235,248,240,${opacity})`;
 			const r = isLight ? 109 : 167;
 			const g = isLight ? 40 : 139;
 			const b = isLight ? 217 : 250;
 			return `rgba(${r},${g},${b},${opacity})`;
 		}
 
+		function getXmasStarColor(opacity: number): string {
+			const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+			return isLight ? `rgba(200,16,46,${opacity})` : `rgba(240,70,90,${opacity})`;
+		}
+
 		function spawnNote() {
 			if (!notesRef) return;
 			const el = document.createElement('span');
-			el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+			// Christmas: mix a few gold ✦ stars into the notes (flag-gated via <html data-season>)
+			const xmasStar = document.documentElement.getAttribute('data-season') === 'christmas' && Math.random() < 0.18;
+			el.textContent = xmasStar ? '✦' : symbols[Math.floor(Math.random() * symbols.length)];
 
 			const size   = 20 + Math.random() * 44;
 			const startX = Math.random() * 100;
@@ -142,7 +154,7 @@
 				left:       `${startX}%`,
 				bottom:     '-60px',
 				fontSize:   `${size}px`,
-				color:      getNoteColor(opacity),
+				color:      xmasStar ? getXmasStarColor(opacity) : getNoteColor(opacity),
 				pointerEvents: 'none',
 				userSelect: 'none',
 				willChange: 'transform, opacity',
@@ -200,6 +212,8 @@
 	<div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-sjcu-purple/8 blur-[120px] pointer-events-none" style="z-index: 1;"></div>
 	<div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-sjcu-dark to-transparent pointer-events-none hero-vignette-bottom" style="z-index: 1;"></div>
 
+	{#if $isChristmas}<HeroChristmas />{/if}
+
 	<!-- Mouse spotlight — above gradients, below content -->
 	<div
 		bind:this={spotlightRef}
@@ -231,9 +245,10 @@
 
 		<!-- SJCU Logo -->
 		<img
-			src="/SJCULOGO.png"
+			src={$isChristmas ? '/christmas/logo-christmas.png' : '/SJCULOGO.png'}
 			alt="St. John's Carol Union"
 			class="hero-mic relative select-none"
+			class:xmas-hero-logo={$isChristmas}
 			style="width: 260px; filter: drop-shadow(0 0 40px rgba(124,58,237,0.5));"
 			draggable="false"
 		/>
@@ -251,6 +266,7 @@
 
 	<div class="relative max-w-7xl mx-auto px-6 pt-28 pb-16 w-full" style="z-index: 3;">
 		<div class="max-w-3xl">
+			{#if $isChristmas}<Countdown />{/if}
 			<div class="hero-tag opacity-0">
 				<span class="section-tag">
 					Est. Since 2018 — Madathuvilai, Arumuganeri, Tuticorin dt, Tamil Nadu

@@ -4,6 +4,10 @@
 	import { Menu, X, Sun, Moon } from 'lucide-svelte';
 	import { isMenuOpen } from '$lib/stores/ui.js';
 	import { themeStore } from '$lib/stores/theme.js';
+	import { isChristmas } from '$lib/seasonal/christmas/stores';
+	import ChristmasLogo from '$lib/seasonal/christmas/ChristmasLogo.svelte';
+	import SnowToggle from '$lib/seasonal/christmas/SnowToggle.svelte';
+	import StringLights from '$lib/seasonal/christmas/StringLights.svelte';
 
 	let scrolled = $state(false);
 	let menuOpen = $state(false);
@@ -50,7 +54,11 @@
 			<div class="relative flex-shrink-0">
 				<div class="w-11 h-11 rounded-full overflow-hidden flex items-center justify-center transition-all duration-300"
 					style="border: 2px solid rgba(139,92,246,0.55); box-shadow: 0 0 16px rgba(124,58,237,0.4), inset 0 0 8px rgba(124,58,237,0.08); background: rgba(255,255,255,0.05);">
-					<img src="/logo.png" alt="SJCU Logo" class="w-10 h-10 object-contain" />
+					{#if $isChristmas}
+						<ChristmasLogo cls="w-10 h-10 object-contain" />
+					{:else}
+						<img src="/logo.png" alt="SJCU Logo" class="w-10 h-10 object-contain" />
+					{/if}
 				</div>
 				<span class="absolute inset-0 rounded-full border border-sjcu-purple/35 opacity-0 group-hover:opacity-100 animate-ping" style="animation-duration:2s;"></span>
 			</div>
@@ -75,6 +83,7 @@
 		</div>
 
 		<div class="hidden lg:flex items-center gap-3">
+			{#if $isChristmas}<SnowToggle />{/if}
 			<!-- Theme toggle switch -->
 			<button
 				onclick={() => themeStore.toggle()}
@@ -98,6 +107,7 @@
 		</div>
 
 		<div class="lg:hidden flex items-center gap-2">
+			{#if $isChristmas}<SnowToggle small />{/if}
 			<!-- Theme toggle switch (mobile) -->
 			<button
 				onclick={() => themeStore.toggle()}
@@ -145,6 +155,8 @@
 			</a>
 		</div>
 	{/if}
+
+	{#if $isChristmas}<StringLights />{/if}
 </nav>
 
 <style>

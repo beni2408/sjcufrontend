@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { isChristmas } from '$lib/seasonal/christmas/stores';
 	import { CheckCircle2, ArrowLeft, Mail, Phone, MapPin, MessageCircle } from 'lucide-svelte';
 	import Navbar from '$lib/components/layout/Navbar.svelte';
 	import Footer from '$lib/components/layout/Footer.svelte';
@@ -98,7 +99,7 @@
 						</div>
 
 						<div class="mt-10 flex items-center gap-4 p-5 glass-card">
-							<img src="/logo.png" alt="SJCU" class="w-14 h-14 object-contain rounded-full border border-white/20" />
+							<img src={$isChristmas ? '/christmas/logo-christmas.png' : '/logo.png'} alt="SJCU" class="w-14 h-14 object-contain rounded-full border border-white/20" />
 							<div>
 								<p class="text-sjcu-text-primary font-semibold text-sm">St. John's Carol Union</p>
 								<p class="text-sjcu-text-muted text-xs">Madathuvilai, Arumuganeri, Tamil Nadu · Est. 1985</p>
